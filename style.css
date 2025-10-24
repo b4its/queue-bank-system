@@ -1,0 +1,265 @@
+/* Reset dan Font Dasar */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+}
+
+h1, h2 {
+    color: #2c3e50;
+    margin-top: 0;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 5px;
+}
+p {
+    text-align: center;
+    margin-top: 0;
+    color: #777;
+    font-style: italic;
+}
+
+/* Layout Utama */
+.simulator-container {
+    display: grid;
+    grid-template-areas:
+        "controls visualization"
+        "stats visualization";
+    grid-template-columns: 1fr 2fr;
+    grid-gap: 20px;
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+}
+
+/* Panel Kontrol */
+.controls-panel { grid-area: controls; }
+.control-group {
+    margin-bottom: 15px;
+}
+.control-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+.control-group input {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+.control-group input:disabled {
+    background-color: #eee;
+    color: #999;
+}
+#startSimButton {
+    width: 100%;
+    padding: 12px;
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+#startSimButton:hover {
+    background-color: #219150;
+}
+.sim-time {
+    margin-top: 15px;
+    font-size: 1.1em;
+    font-weight: 600;
+    text-align: center;
+}
+#simTimeClock {
+    font-family: 'Courier New', Courier, monospace;
+    background: #ecf0f1;
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: #2c3e50;
+}
+
+
+/* Panel Visualisasi */
+.visualization-panel { 
+    grid-area: visualization; 
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.tellers-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+.teller {
+    width: 100px;
+    height: 100px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+    padding: 5px;
+    box-sizing: border-box;
+}
+.teller-name {
+    font-size: 1.1em;
+}
+.teller-status {
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+.teller.idle {
+    background-color: #e8f5e9;
+    border: 2px solid #a5d6a7;
+    color: #388e3c;
+}
+.teller.busy {
+    background-color: #fff3e0;
+    border: 2px solid #ffcc80;
+    color: #e65100;
+}
+
+/* Panel Antrian */
+.queue-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 50px;
+    padding: 10px;
+    background: #ecf0f1;
+    border-radius: 4px;
+}
+.customer-in-queue {
+    width: 30px;
+    height: 30px;
+    background-color: #3498db;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 0.8em;
+    font-weight: 700;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Panel Statistik */
+.stats-panel { grid-area: stats; }
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+.stat-item:last-child {
+    border-bottom: none;
+}
+.stat-item span {
+    color: #555;
+}
+.stat-item strong {
+    color: #2c3e50;
+    font-size: 1.1em;
+}
+
+/* ===== STYLE BARU UNTUK LOG AKTIVITAS ===== */
+.activity-log-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.log-controls {
+    margin-bottom: 15px;
+}
+
+#logSearchInput {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+.log-container {
+    height: 300px; /* Tinggi tetap */
+    overflow-y: auto; /* Scroll vertikal */
+    border: 1px solid #ecf0f1;
+    border-radius: 4px;
+    background: #fdfdfd;
+}
+
+.log-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+.log-item:last-child {
+    border-bottom: none;
+}
+.log-item strong {
+    font-family: 'Courier New', Courier, monospace;
+    color: #34495e;
+}
+
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.page-btn {
+    background: #fff;
+    border: 1px solid #ddd;
+    color: #3498db;
+    padding: 5px 12px;
+    margin: 0 3px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+.page-btn:hover {
+    background: #f9f9f9;
+}
+.page-btn.active {
+    background-color: #3498db;
+    color: white;
+    border-color: #3498db;
+    font-weight: 700;
+}
+.page-btn:disabled {
+    color: #aaa;
+    cursor: not-allowed;
+}
+
+.pagination-ellipsis {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 8px;
+    color: #aaa;
+    margin: 0 3px;
+    font-weight: 700;
+}
+/* ======================================= */

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulator Antrian Bank</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Simulator Sistem Manajemen Bank</h1>
+    <p>Berdasarkan Laporan Praktikum Pemrograman Simulator.</p>
+
+    <div class="simulator-container">
+        
+        <div class="controls-panel card">
+            <h2>Kontrol Simulasi</h2>
+            
+            <div class="control-group">
+                <label for="numTellers">Jumlah Teller:</label>
+                <input type="number" id="numTellers" value="3" min="1">
+            </div>
+            
+            <div class="control-group">
+                <label for="avgArrival">Rata-rata Kedatangan (menit):</label>
+                <input type="number" id="avgArrival" value="2" min="0.1" step="0.1">
+            </div>
+            
+            <!-- <div class="control-group">
+                <label for="avgService">Rata-rata Pelayanan (Terkunci):</label>
+                <input type="number" id="avgService" value="5" min="0.1" step="0.1" disabled>
+            </div> -->
+            
+            <div class="control-group">
+                <label for="simDuration">Durasi Simulasi (menit):</label>
+                <input type="number" id="simDuration" value="480"> </div>
+            
+            <button id="startSimButton">Mulai Simulasi</button>
+            <div class="sim-time">Waktu Simulasi: <span id="simTimeClock">00:00</span></div>
+        </div>
+
+        <div class="visualization-panel">
+            <div class="tellers-section card">
+                <h2>Teller</h2>
+                <div id="tellersContainer" class="tellers-container">
+                    </div>
+            </div>
+
+            <div class="queue-section card">
+                <h2>Antrian (FIFO)</h2>
+                <div id="queueContainer" class="queue-container">
+                    </div>
+            </div>
+
+            <div class="activity-log-panel card">
+                <h2>Detail Aktivitas Teller</h2>
+                <div class="log-controls">
+                    <input type="search" id="logSearchInput" placeholder="Cari jenis aktivitas (seperti: 'Teller 1' atau 'Transfer')">
+                </div>
+                <div id="activityLogContainer" class="log-container">
+                    </div>
+                <div id="paginationContainer" class="pagination-container">
+                    </div>
+            </div>
+            </div>
+
+        <div class="stats-panel card">
+            <h2>Hasil & Statistik</h2>
+            <div class="stat-item">
+                <span>Total Nasabah Dilayani:</span>
+                <strong id="statTotalServed">0</strong>
+            </div>
+            <div class="stat-item">
+                <span>Waktu Tunggu Rata-rata:</span>
+                <strong id="statAvgWait">0.00 menit</strong>
+            </div>
+            <div class="stat-item">
+                <span>Antrian Maksimal:</span>
+                <strong id="statMaxQueue">0</strong>
+            </div>
+            <div class="stat-item">
+                <span>Utilitas Teller Rata-rata:</span>
+                <strong id="statTellerUtil">0.0%</strong>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
